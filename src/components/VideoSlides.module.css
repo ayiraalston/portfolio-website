@@ -76,3 +76,10 @@
   background: #fff;
   font: 800 14px/1 var(--font-display);
 }
+
+.player video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+}

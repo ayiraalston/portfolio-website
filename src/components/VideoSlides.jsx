@@ -50,8 +50,21 @@ export default function VideoSlides() {
         <p className={styles.count} aria-live="polite">{index + 1} / {VIDEOS.length}</p>
         <button type="button" className={styles.round} onClick={() => go(1)} aria-label="Next video">→</button>
       </div>
-      <div className={styles.player} style={{ height }}>
-        {near && (
+      <div className={styles.player} style={clip.file ? undefined : { height }}>
+        {near && clip.file && (
+          <video
+            key={clip.id}
+            src={clip.file}
+            poster={clip.poster}
+            aria-label={clip.label}
+            autoPlay
+            muted
+            loop
+            playsInline
+            controls
+          />
+        )}
+        {near && !clip.file && (
           // a new frame per reel, so the last one stops playing
           <iframe
             key={clip.id}
