@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import styles from './ReelsSection.module.css'
 
 // One entry per line; words on the same line are pushed to both edges
-const LINES = ['life is', 'too short', 'and the', 'world is', 'too wide']
+const LINES = ['life is', 'too short', 'and the', 'world is', 'too big']
 const QUOTE = LINES.join(' ')
 const TOTAL = LINES.join('').replaceAll(' ', '').length
 const STEP = 110 // ms per letter
