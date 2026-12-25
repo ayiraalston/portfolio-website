@@ -209,7 +209,7 @@
 
 /* Bio block */
 .bioBlock {
-  max-width: 640px;
+  container-type: inline-size;
 }
 
 /* Right side */
@@ -224,7 +224,8 @@
 
 .bigQuote {
   font-family: var(--font-display);
-  font-size: clamp(44px, 7vw, 92px);
+  font-size: 44px;
+  font-size: 18.8cqw;
   line-height: 0.9;
   font-weight: 900;
   margin-bottom: 28px;
@@ -263,10 +264,11 @@
 .bio {
   font-family: var(--font-body);
   font-size: 17px;
+  font-size: clamp(17px, 2.9cqw, 36px);
   line-height: 1.5;
   color: #333;
-  margin-bottom: 40px;
-  max-width: 480px;
+  margin-bottom: 0;
+  max-width: none;
 }
 
 .statsRow {
@@ -416,4 +418,19 @@
   .skillsGrid {
     grid-template-columns: 1fr;
   }
+}
+
+/* "Keep evolving" poster: the whole picture fits on one screen, and the
+   sides are filled with the same pink as its border */
+.poster {
+  background: #f2a1ca;
+}
+
+.poster img {
+  display: block;
+  width: 100%;
+  max-width: calc((100vh - var(--nav-h)) * 1092 / 1440);
+  max-width: calc((100svh - var(--nav-h)) * 1092 / 1440);
+  height: auto;
+  margin: 0 auto;
 }

@@ -37,7 +37,7 @@
 .player {
   flex: none;
   width: 100%;
-  max-width: 360px;
+  max-width: 540px; /* the widest Instagram's player goes */
   overflow: hidden;
   border-radius: 18px;
   background: #fff;
