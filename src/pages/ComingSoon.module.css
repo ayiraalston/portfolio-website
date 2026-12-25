@@ -1,0 +1,16 @@
+.main {
+  max-width: 1196px;
+  min-height: 80vh;
+  padding: calc(var(--nav-h) + 60px) 48px 80px;
+}
+
+.note {
+  margin-top: 16px;
+  font-size: 18px;
+}
+
+@media (max-width: 600px) {
+  .main {
+    padding: calc(var(--nav-h) + 40px) 24px 60px;
+  }
+}

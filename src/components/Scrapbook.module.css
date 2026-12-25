@@ -1,0 +1,157 @@
+.book {
+  max-width: 960px;
+  margin: 48px auto 0;
+  scroll-margin-top: calc(var(--nav-h) + 12px);
+  text-align: left;
+}
+
+/* a magazine page: white paper with a shadow along the spine */
+.page {
+  padding: 20px 12px 10px;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.02) 3%, transparent 7%),
+    #fdfcfa;
+  border-radius: 4px 14px 14px 4px;
+  box-shadow: 0 24px 40px rgb(110 20 90 / 0.3), 6px 6px 0 rgb(255 255 255 / 0.6);
+  transform-origin: left center;
+  animation: turn 0.55s ease both;
+}
+
+@keyframes turn {
+  from { opacity: 0; transform: perspective(1400px) rotateY(-22deg); }
+  to { opacity: 1; transform: perspective(1400px) rotateY(0); }
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-bottom: 18px;
+}
+
+.head h2 {
+  font: 900 clamp(28px, 6vw, 48px)/1 var(--font-display);
+  text-transform: uppercase;
+}
+
+.head h2 span { color: #e5007d; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  aspect-ratio: 4 / 5;
+}
+
+.slot {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+}
+
+.slot img,
+.empty {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.slot img { object-fit: cover; }
+
+.empty {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #f9d6d1, #f2add0 60%, #d4a0da);
+  color: #6d1047;
+  font: 800 12px/1 var(--font-display);
+  text-transform: uppercase;
+}
+
+/* captions sit in the white square under their photo */
+.slot figcaption {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  max-width: 100%;
+  padding: 5px 6px 0;
+  text-align: right;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+/* this one is right above the arrow, so its caption goes to the side */
+.slot:nth-child(8) figcaption {
+  top: auto;
+  right: 100%;
+  bottom: 0;
+  width: 100%;
+  padding-bottom: 4px;
+}
+
+.next {
+  grid-area: 5 / 4;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px;
+  border: 0;
+  background: #ff0a8a;
+  color: #fff;
+  cursor: pointer;
+}
+
+.next svg {
+  width: 56%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 6;
+  animation: nudge 1.4s ease-in-out infinite;
+}
+
+.next span {
+  font: 900 13px/1.1 var(--font-display);
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+.next:hover,
+.next:focus-visible { background: #e5007d; }
+
+.next:focus-visible {
+  outline: 3px solid var(--black);
+  outline-offset: 3px;
+}
+
+@keyframes nudge {
+  50% { transform: translateX(10%); }
+}
+
+.number {
+  margin-top: 34px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+@media (max-width: 600px) {
+  .book { margin-inline: -12px; }
+  .page { padding: 16px 8px 8px; }
+
+  .slot figcaption,
+  .next span,
+  .empty { font-size: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page,
+  .next svg { animation: none; }
+}

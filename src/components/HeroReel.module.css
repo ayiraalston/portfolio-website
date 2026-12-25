@@ -1,0 +1,75 @@
+.reel {
+  position: relative;
+  height: calc(100vh - var(--nav-h));
+  height: calc(100svh - var(--nav-h));
+  min-height: 260px;
+  overflow: hidden;
+  background: #d8a618;
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.explore {
+  position: absolute;
+  left: 50%;
+  bottom: 13%;
+  width: max-content;
+  max-width: 94%;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: 400 clamp(40px, min(10vw, 18vh), 168px) / 1 var(--font-photo);
+  text-transform: uppercase;
+  text-wrap: balance;
+  text-shadow: 0 4px 28px rgb(60 30 0 / 0.55);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 24px);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s 0.3s;
+}
+
+/* Slow fade in, quick fade out */
+.shown {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition: opacity 1.4s ease, transform 1.4s ease;
+}
+
+.explore:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 6px;
+}
+
+.controls {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  gap: 8px;
+}
+
+.toggle {
+  font: 800 13px/1 var(--font-display);
+  text-transform: uppercase;
+  padding: 11px 16px;
+  border: 2px solid #0a0a0a;
+  border-radius: 999px;
+  background: #fff;
+  color: #0a0a0a;
+  cursor: pointer;
+}
+
+@media (max-aspect-ratio: 3/4) {
+  .explore {
+    font-size: 19vw;
+    width: 100%;
+  }
+}

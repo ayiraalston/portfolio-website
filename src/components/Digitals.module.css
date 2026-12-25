@@ -1,0 +1,58 @@
+/* full-length shot on the left, digital card on the right, with the same
+   white border around both (the card has 24px above and 39px at the side,
+   on a 1080x1350 canvas) */
+.section {
+  container-type: inline-size;
+  background: #fff;
+}
+
+.row {
+  /* as tall as the screen allows, without cropping either picture */
+  --h: min(calc(100svh - var(--nav-h)), calc(100cqw / 1.494));
+  --top: calc(var(--h) * 24 / 1350);
+  --side: calc(var(--h) * 39 / 1350);
+  display: flex;
+  justify-content: center;
+  height: var(--h);
+}
+
+.full {
+  flex: none;
+  width: calc((var(--h) - var(--top)) * 0.6768);
+  height: calc(var(--h) - var(--top));
+  margin: var(--top) 0 0 var(--side);
+  object-fit: cover;
+}
+
+.card {
+  flex: none;
+  width: calc(var(--h) * 0.8);
+  display: block;
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* phones: one above the other so the measurements stay readable */
+@media (max-width: 600px) {
+  .row {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .full {
+    width: auto;
+    height: auto;
+    margin: 2.2% 3.6%;
+  }
+
+  .card,
+  .card img {
+    width: 100%;
+    height: auto;
+  }
+}

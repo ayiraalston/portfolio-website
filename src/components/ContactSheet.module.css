@@ -1,0 +1,80 @@
+/* fills the whole window under the navbar, edge to edge */
+.section {
+  position: relative;
+  scroll-margin-top: var(--nav-h);
+  height: calc(100vh - var(--nav-h));
+  height: calc(100svh - var(--nav-h));
+  background: #d2dadc;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  height: 100%;
+}
+
+.square {
+  position: relative;
+  overflow: hidden;
+}
+
+.square img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* trims from the edges while keeping her face in frame */
+  object-position: 50% 28%;
+  opacity: 0;
+}
+
+.square img.on { opacity: 1; }
+
+/* wide screens: 4 across and 2 down, so faces are not cut off.
+   The ninth pose still takes its turn in the other eight squares. */
+@media (min-aspect-ratio: 5/4) {
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+  }
+  .square:nth-child(9) { display: none; }
+}
+
+/* see-through title stretched over the photos */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 4%;
+  pointer-events: none;
+}
+
+.title {
+  height: 100%;
+  animation: appear 1.4s ease 0.3s both;
+}
+
+.title svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* a single white outline, with the photos showing through the letters */
+.glass {
+  fill: rgba(255, 255, 255, 0.18);
+  stroke: #fff;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(24px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title { animation: none; }
+}

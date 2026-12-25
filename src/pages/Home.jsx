@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import wordmark from '../assets/ayira-wordmark.svg?raw'
 import styles from './Home.module.css'
 
 export default function Home() {
@@ -20,8 +21,12 @@ export default function Home() {
           </div>
 
           <div className={styles.nameBlock}>
-            <h1 className={styles.nameTop}>AYIRA</h1>
-            <h1 className={styles.nameBottom}>ALSTON</h1>
+            <h1 className={styles.srOnly}>Ayira Alston</h1>
+            <div
+              className={styles.wordmark}
+              aria-hidden="true"
+              dangerouslySetInnerHTML={{ __html: wordmark }}
+            />
           </div>
 
           <div className={styles.roles}>
@@ -33,7 +38,7 @@ export default function Home() {
           </div>
 
           <div className={styles.cta}>
-            <Link to="/portfolio" className={styles.ctaBtn}>
+            <Link to="/developer" className={styles.ctaBtn}>
               See My Work
             </Link>
             <Link to="/about" className={styles.ctaLink}>

@@ -43,9 +43,8 @@
 
 .openBtn {
   font-family: var(--font-body);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 1px;
+  font-size: 14px;
+  font-weight: 700;
   color: var(--white);
   border: 1.5px solid rgba(255,255,255,0.6);
   border-radius: 999px;
@@ -61,32 +60,36 @@
 }
 
 .name {
-  font-family: 'Syne', sans-serif;
-  font-weight: 700;
-  font-size: 17px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 26px;
   color: var(--white);
+  font-stretch: 75%;
+  line-height: 0.9;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
 }
 
 .title {
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: 17px;
   color: rgba(255,255,255,0.75);
-  line-height: 1.4;
+  line-height: 1.5;
 }
 
 .location {
   font-family: var(--font-body);
-  font-size: 12px;
+  font-size: 17px;
   color: rgba(255,255,255,0.5);
+  line-height: 1.5;
 }
 
 .intro {
   font-family: var(--font-body);
-  font-size: 11px;
-  line-height: 1.7;
+  font-size: 17px;
+  line-height: 1.5;
   color: rgba(255, 255, 255, 0.8);
   padding: 0 20px 16px;
-  letter-spacing: 0.2px;
 }
 
 .divider {
@@ -108,8 +111,7 @@
 
 .statLabel {
   font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 500;
+  font-size: 14px;
+  font-weight: 700;
   color: rgba(255,255,255,0.85);
-  letter-spacing: 0.5px;
 }

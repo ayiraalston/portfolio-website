@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import PosterText from './PosterText'
 import styles from './ContactSection.module.css'
 
 const EMAILS = {
@@ -33,7 +34,7 @@ export default function ContactSection() {
 
       <div className={styles.formCol}>
         <p className={styles.eyebrow}>Don't be a stranger</p>
-        <h2 className={styles.heading}>Let's Talk.</h2>
+        <PosterText lines={[{ text: "Let's Talk.", stretch: 62 }]} />
 
         <div className={styles.toggle}>
           <button

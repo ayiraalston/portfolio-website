@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import PosterText from '../components/PosterText'
 import styles from './About.module.css'
 
 const PERSONALITIES = [
@@ -185,7 +186,12 @@ export default function About() {
 
       <section className={styles.skills}>
         <div className={styles.skillsHeader}>
-          <h2 className={styles.skillsTitle}>Skills <span className={styles.handwritten}>&amp; works</span></h2>
+          <PosterText
+            lines={[
+              { text: 'Skills', stretch: 125 },
+              { text: '& works', stretch: 75 },
+            ]}
+          />
         </div>
 
         <div className={styles.skillsGrid}>

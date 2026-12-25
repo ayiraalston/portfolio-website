@@ -39,22 +39,12 @@
 }
 
 .eyebrow {
-  font-family: 'Syne', sans-serif;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 4px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
   text-transform: uppercase;
   color: var(--black);
   opacity: 0.5;
-}
-
-.heading {
-  font-family: 'Syne', sans-serif;
-  font-size: clamp(32px, 4.5vw, 56px);
-  font-weight: 800;
-  line-height: 0.9;
-  color: var(--black);
-  letter-spacing: -2px;
 }
 
 /* Email type toggle */
@@ -66,10 +56,9 @@
 }
 
 .toggleBtn {
-  font-family: 'Syne', sans-serif;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 2px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
   text-transform: uppercase;
   padding: 10px 24px;
   background: transparent;
@@ -96,8 +85,8 @@
 }
 
 .input {
-  font-family: 'Syne', sans-serif;
-  font-size: 13px;
+  font-family: var(--font-body);
+  font-size: 17px;
   color: var(--black);
   background: rgba(255, 255, 255, 0.6);
   border: 2px solid var(--black);
@@ -121,10 +110,9 @@
 }
 
 .submit {
-  font-family: 'Syne', sans-serif;
-  font-size: 12px;
+  font-family: var(--font-body);
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 3px;
   text-transform: uppercase;
   background: var(--black);
   color: var(--yellow);

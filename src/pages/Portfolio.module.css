@@ -1,5 +1,5 @@
 .main {
-  padding-top: 80px;
+  padding-top: var(--nav-h);
   min-height: 100vh;
 }
 
@@ -12,108 +12,14 @@
   flex-wrap: wrap;
 }
 
-.titleRow {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.title {
-  font-family: var(--font-display);
-  font-size: clamp(56px, 10vw, 120px);
-  line-height: 0.88;
-  letter-spacing: -1px;
-}
-
-.accent {
-  color: var(--pink-bright);
-  -webkit-text-stroke: 0px;
-}
-
 .accentGreen {
   color: #2eb82e;
 }
 
 .handNote {
   font-family: var(--font-hand);
-  font-size: 20px;
+  font-size: 18px;
   opacity: 0.5;
-}
-
-/* Toggle */
-.toggleWrapper {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex-shrink: 0;
-}
-
-.toggleLabel {
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  opacity: 0.35;
-  transition: opacity 0.2s;
-  min-width: 42px;
-}
-
-.toggleLabelActive {
-  opacity: 1;
-}
-
-.toggle {
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 0;
-}
-
-.toggleTrack {
-  width: 72px;
-  height: 36px;
-  background: var(--pink);
-  border: 2px solid var(--black);
-  border-radius: 999px;
-  position: relative;
-  display: flex;
-  align-items: center;
-  transition: background 0.35s ease;
-}
-
-.toggleTrackDev {
-  background: var(--green);
-}
-
-.toggleThumb {
-  position: absolute;
-  left: 4px;
-  width: 26px;
-  height: 26px;
-  background: var(--black);
-  border-radius: 50%;
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.toggleThumbRight {
-  transform: translateX(36px);
-}
-
-.toggleIconLeft,
-.toggleIconRight {
-  position: absolute;
-  font-size: 13px;
-  pointer-events: none;
-  line-height: 1;
-}
-
-.toggleIconLeft {
-  left: 6px;
-}
-
-.toggleIconRight {
-  right: 6px;
 }
 
 /* Divider */
@@ -167,8 +73,9 @@
 
 .cardImgHint {
   font-family: var(--font-hand);
-  font-size: 16px;
+  font-size: 17px;
   opacity: 0.35;
+  line-height: 1.5;
 }
 
 .cardCategory {
@@ -176,9 +83,8 @@
   bottom: 12px;
   left: 12px;
   font-family: var(--font-body);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 2px;
+  font-size: 14px;
+  font-weight: 700;
   text-transform: uppercase;
   background: var(--black);
   color: var(--white);
@@ -188,7 +94,6 @@
 .devCategory {
   font-family: var(--font-display);
   font-size: 18px;
-  letter-spacing: 2px;
   opacity: 0.5;
 }
 
@@ -200,15 +105,18 @@
 }
 
 .cardTitle {
-  font-family: var(--font-body);
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.3px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -0.015em;
+  font-stretch: 75%;
+  line-height: 0.9;
+  text-transform: uppercase;
 }
 
 .cardDesc {
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: 17px;
   opacity: 0.55;
   line-height: 1.5;
 }
@@ -267,10 +175,9 @@
 }
 
 .photoCounter {
-  font-family: 'Syne', sans-serif;
-  font-size: 11px;
+  font-family: var(--font-body);
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 2px;
   background: rgba(0, 0, 0, 0.55);
   color: #fff;
   padding: 4px 10px;
@@ -281,10 +188,13 @@
 
 .carouselTitle {
   font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: -0.5px;
-  padding: 20px 2px 4px;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -0.015em;
+  padding: 48px 2px 4px;
+  font-stretch: 75%;
+  line-height: 0.9;
+  text-transform: uppercase;
 }
 
 /* Parallax Instagram section */
@@ -345,9 +255,8 @@
   background: transparent;
   color: var(--white);
   font-family: var(--font-body);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 3px;
+  font-size: 14px;
+  font-weight: 700;
   text-transform: uppercase;
   padding: 14px 36px;
   border: 2px solid rgba(255, 255, 255, 0.6);

@@ -1,0 +1,139 @@
+/* page header: her name big, her cut-out portrait, brands along the bottom */
+.hero {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--nav-h));
+  height: calc(100svh - var(--nav-h));
+  min-height: 520px;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 60% 40%, #cfb193 0%, #b9997a 55%, #a78566 100%);
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.photo {
+  position: absolute;
+  bottom: 0;
+  left: 62%;
+  height: 97%;
+  max-width: none;
+  transform: translateX(-50%);
+  /* softens where the original picture crops her arms */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 97%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 97%, transparent);
+}
+
+.intro {
+  position: absolute;
+  left: 4%;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #f6efb0;
+  animation: slide 0.9s ease 0.15s both;
+}
+
+.name {
+  font-family: var(--font-photo);
+  font-weight: 400;
+  font-size: min(15vw, 26vh);
+  line-height: 1.04;
+  text-transform: uppercase;
+  text-shadow: 0 4px 24px rgba(60, 35, 15, 0.35);
+}
+
+.name span { display: block; }
+
+.role {
+  margin-top: 8px;
+  font: 800 clamp(12px, 1.5vw, 20px)/1.2 var(--font-display);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.links {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links a {
+  display: block;
+  padding: 9px 14px;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  color: inherit;
+  font: 800 12px/1 var(--font-display);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.links a:hover,
+.links a:focus-visible {
+  background: #f6efb0;
+  border-color: #f6efb0;
+  color: var(--black);
+}
+
+.strip {
+  position: relative;
+  padding: 10px 16px 14px;
+  background: #f4efbc;
+  color: var(--black);
+  text-align: center;
+}
+
+.strip p {
+  margin-bottom: 8px;
+  font: 800 11px/1 var(--font-display);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.strip ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.strip li img {
+  display: block;
+  width: clamp(44px, 5.4vw, 72px);
+  aspect-ratio: 1;
+  border-radius: 10px;
+}
+
+/* narrow or tall windows: portrait in the middle, name across the bottom */
+@media (max-aspect-ratio: 5/4) {
+  .photo { left: 50%; }
+
+  .intro {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 14px;
+    transform: none;
+    text-align: center;
+  }
+
+  .name { font-size: min(16.5vw, 17vh); }
+  .name span { display: inline; }
+  .links { justify-content: center; margin-top: 10px; }
+}
+
+@keyframes slide {
+  from { opacity: 0; translate: -40px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro { animation: none; }
+}

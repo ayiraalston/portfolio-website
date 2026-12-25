@@ -13,12 +13,15 @@
   --green: #B8F0A0;
   --red: #FF2D2D;
   --cream: #FAF7F2;
+  --lavender: #CDB4E8;
 
-  --font-display: 'Syne', sans-serif;
-  --font-editorial: 'Syne', sans-serif;
-  --font-body: 'Inter', sans-serif;
-  --font-hand: 'Syne', sans-serif;
-  --font-title: 'Anton', sans-serif;
+  --nav-h: 142px;
+
+  --font-display: 'Archivo', sans-serif;
+  --font-editorial: 'Archivo', sans-serif;
+  --font-body: 'Archivo', sans-serif;
+  --font-hand: 'Archivo', sans-serif;
+  --font-photo: 'Anton', sans-serif;
 }
 
 html {
@@ -27,6 +30,8 @@ html {
 
 body {
   font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.5;
   background-color: var(--white);
   color: var(--black);
   overflow-x: hidden;
@@ -51,4 +56,10 @@ img {
 ::selection {
   background: var(--yellow);
   color: var(--black);
+}
+
+@media (max-width: 860px) {
+  :root {
+    --nav-h: 128px;
+  }
 }
